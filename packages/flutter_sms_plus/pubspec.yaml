@@ -1,0 +1,12 @@
+name: flutter_sms_plus
+description: Local Android SMS adapter compatible with flutter_sms_plus.
+version: 1.0.1+alarm.1
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
