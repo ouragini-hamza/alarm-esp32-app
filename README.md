@@ -4,7 +4,7 @@ Application Flutter Android de pilotage d’une alarme ESP32 + SIM800L par SMS, 
 
 ## Compilation
 
-Installez Flutter stable, Java 17, Android SDK et Gradle 8.10.2, puis lancez depuis la racine :
+Installez Flutter stable (3.50 ou ultérieur), Java 17, Android SDK et Gradle 9.3.1, puis lancez depuis la racine :
 
 ```shell
 flutter pub get
