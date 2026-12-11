@@ -47,6 +47,16 @@ class _AlarmeAppState extends State<AlarmeApp> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     _darkMode = widget.preferences.getBool('dark_mode') ?? true;
     _lockTimer = Timer.periodic(const Duration(seconds: 20), (_) => _checkLock());
+    if (widget.preferences.getBool('onboarding_complete') == true) {
+      _stage = AppStage.locked;
+      _verifyReturningUser();
+    }
+  }
+
+  Future<void> _verifyReturningUser() async {
+    if (!await widget.passwords.hasPassword && mounted) {
+      setState(() => _stage = AppStage.setup);
+    }
   }
 
   @override

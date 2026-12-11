@@ -12,6 +12,7 @@
         android:label="Alarme ESP32"
         android:name="${applicationName}"
         android:icon="@android:drawable/ic_lock_idle_alarm"
+        android:allowBackup="false"
         android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
