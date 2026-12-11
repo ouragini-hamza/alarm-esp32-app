@@ -510,7 +510,9 @@ class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixi
   void dispose() { _controller.dispose(); super.dispose(); }
   @override
   Widget build(BuildContext context) => FadeTransition(
-        opacity: widget.active ? Tween<double>(begin: .45, end: 1).animate(_controller) : const AlwaysStoppedAnimation(1),
+        opacity: widget.active
+            ? Tween<double>(begin: .45, end: 1).animate(_controller)
+            : const AlwaysStoppedAnimation<double>(1),
         child: Container(width: 18, height: 18, decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle, boxShadow: [BoxShadow(color: widget.color.withValues(alpha: .35), blurRadius: 16)])),
       );
 }
