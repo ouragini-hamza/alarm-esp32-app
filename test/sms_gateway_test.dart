@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  TestDefaultBinaryMessengerBinding.ensureInitialized();
+  TestWidgetsFlutterBinding.ensureInitialized();
   const plusChannel = MethodChannel('plugins.babariviere.com/sendSMS');
   const nativeChannel = MethodChannel('com.alarmesp32/native_sms');
   final messenger =
