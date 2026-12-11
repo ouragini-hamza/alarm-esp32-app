@@ -1,0 +1,31 @@
+name: alarme_esp32
+description: Pilotage par SMS d'une alarme ESP32 avec SIM800L.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.6
+  flutter_secure_storage: ^9.2.2
+  google_fonts: ^6.2.1
+  local_auth: ^2.3.0
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+  share_plus: ^10.1.4
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+  flutter_sms_plus:
+    path: packages/flutter_sms_plus
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
