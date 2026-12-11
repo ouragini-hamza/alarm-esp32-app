@@ -137,6 +137,9 @@ class SmsGateway {
   Future<void> clearPendingSms() =>
       _native.invokeMethod<void>('clearPendingSms');
 
+  Future<void> resetLocalData() =>
+      _native.invokeMethod<void>('resetLocalData');
+
   Future<void> setNotificationOptions({
     required bool enabled,
     required bool vibrate,

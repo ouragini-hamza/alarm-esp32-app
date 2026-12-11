@@ -68,6 +68,11 @@ class MainActivity : FlutterFragmentActivity() {
                         .edit().remove("pending_sms").apply()
                     result.success(null)
                 }
+                "resetLocalData" -> {
+                    getSharedPreferences("alarm_sms", Context.MODE_PRIVATE)
+                        .edit().clear().apply()
+                    result.success(null)
+                }
                 "setNotificationOptions" -> {
                     val args = call.arguments as? Map<*, *>
                     if (args == null) {

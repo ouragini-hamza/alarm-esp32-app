@@ -91,8 +91,7 @@ class _AlarmeAppState extends State<AlarmeApp> with WidgetsBindingObserver {
   }
 
   Future<void> _resetApp() async {
-    await widget.sms.clearPendingSms();
-    await widget.sms.setTrustedNumber('');
+    await widget.sms.resetLocalData();
     await widget.passwords.clear();
     await widget.preferences.clear();
     if (!mounted) return;
