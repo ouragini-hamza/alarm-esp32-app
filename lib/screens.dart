@@ -102,6 +102,57 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
+void _afficherPopup(
+  BuildContext context,
+  String titre,
+  String message,
+  IconData icone,
+  Color couleur,
+) {
+  showDialog<void>(
+    context: context,
+    builder: (dialogContext) => Dialog(
+      backgroundColor: const Color(0xFF1A2029),
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icone, size: 60, color: couleur),
+            const SizedBox(height: 16),
+            Text(
+              titre,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: couleur,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white),
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                style: FilledButton.styleFrom(backgroundColor: couleur),
+                onPressed: () => Navigator.of(dialogContext).pop(),
+                child: const Text('OK'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
 class _DashboardScreenState extends State<DashboardScreen> {
   StreamSubscription<IncomingSms>? _smsSubscription;
   AlarmStatus _status = AlarmStatus.unknown;
@@ -202,14 +253,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
         _waitingForStatus = false;
       }
     });
-    if (parsed.kind == ReplyKind.alert &&
+    final upperBody = sms.body.toUpperCase();
+    if (parsed.kind == ReplyKind.recharge) {
+      final succeeded = upperBody.contains('RECHARGE OK');
+      _afficherPopup(
+        context,
+        succeeded ? 'Recharge réussie' : 'Recharge échouée',
+        sms.body,
+        succeeded ? Icons.check_circle : Icons.error,
+        succeeded ? appGreen : appRed,
+      );
+    } else if (parsed.kind == ReplyKind.status) {
+      final active = parsed.status == AlarmStatus.active;
+      _afficherPopup(
+        context,
+        active ? 'Alarme activée' : 'Alarme désactivée',
+        sms.body,
+        active ? Icons.shield : Icons.gpp_bad,
+        active ? appGreen : appRed,
+      );
+    } else if (parsed.kind == ReplyKind.balance) {
+      _afficherPopup(
+        context,
+        'Solde',
+        sms.body,
+        Icons.account_balance_wallet,
+        const Color(0xFF7C3AED),
+      );
+    } else if (parsed.kind == ReplyKind.alert &&
         (widget.preferences.getBool('notifications_enabled') ?? true)) {
       if (widget.preferences.getBool('vibration_enabled') ?? true) {
         HapticFeedback.heavyImpact();
       }
       _show(sms.body, appRed);
-    } else if (parsed.kind == ReplyKind.status) {
-      _show(sms.body, parsed.status == AlarmStatus.active ? appGreen : appOrange);
     }
   }
 

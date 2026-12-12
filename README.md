@@ -8,6 +8,7 @@ Installez Flutter stable (3.50 ou ultérieur), Java 17, Android SDK et Gradle 9.
 
 ```shell
 flutter pub get
+dart run flutter_launcher_icons
 flutter test
 flutter build apk --release
 ```
