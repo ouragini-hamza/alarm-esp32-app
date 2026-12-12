@@ -43,7 +43,7 @@ jobs:
         run: flutter pub get
 
       - name: Generate launcher icons
-        run: dart run flutter_launcher_icons
+        run: dart run flutter_launcher_icons -f flutter_launcher_icons_android.yaml
 
       - name: Run tests
         run: flutter test

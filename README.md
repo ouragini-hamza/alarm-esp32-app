@@ -8,10 +8,12 @@ Installez Flutter stable (3.50 ou ultérieur), Java 17, Android SDK et Gradle 9.
 
 ```shell
 flutter pub get
-dart run flutter_launcher_icons
+dart run flutter_launcher_icons -f flutter_launcher_icons_android.yaml
 flutter test
 flutter build apk --release
 ```
+
+`pubspec.yaml` configure également la même image source pour iOS. Ce dépôt ne contient actuellement que le projet Android; le workflow utilise donc une configuration Android seule. Une fois le projet iOS ajouté, lancez `dart run flutter_launcher_icons` pour générer les icônes des deux plateformes.
 
 Le fichier compilé est `build/app/outputs/flutter-apk/app-release.apk`. Les versions CI utilisent la clé de développement Android pour les tests; elles ne sont pas signées avec une clé de production et ne doivent pas être publiées sur un store sans configuration de signature dédiée.
 
